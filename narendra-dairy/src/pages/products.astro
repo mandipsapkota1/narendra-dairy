@@ -1,0 +1,307 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import CTA from '../components/CTA.astro';
+import { products } from '../content/products';
+import { site } from '../content/site';
+
+function whatsappLink(text: string) {
+  return `${site.whatsappBase}?text=${encodeURIComponent(text)}`;
+}
+---
+
+<Layout
+  title="Our Products — Narendra Dairy Farm | Fresh Milk, Ghee, Butter"
+  description="Shop fresh organic dairy — milk (Rs 120/L), pure butter (Rs 500/500g), traditional ghee (Rs 1200/kg), and organic manure. Direct from Narendra Dairy Farm, Nawalpur."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      title="Farm-Fresh,"
+      titleAccent="Direct to You."
+      subtitle="Every product is made from our own herd — no middlemen, no compromises, no chemicals. Order via WhatsApp and receive it the same day."
+      breadcrumb="Products"
+    />
+
+    <section class="products-full section" aria-label="All products">
+      <div class="container">
+
+        <div class="pf-grid">
+          {products.map((product, i) => (
+            <article class={`pf-card reveal reveal-delay-${i + 1}`} aria-label={product.name}>
+              {product.tag && (
+                <div class="pf-tag">{product.tag}</div>
+              )}
+
+              <div class="pf-visual">
+                <div class="pf-emoji" aria-hidden="true">{product.emoji}</div>
+              </div>
+
+              <div class="pf-body">
+                <div class="pf-header">
+                  <div>
+                    <h2 class="pf-name">{product.name}</h2>
+                    <p class="pf-name-np" lang="ne">{product.nameNepali}</p>
+                  </div>
+                  <div class="pf-price-wrap">
+                    <span class="pf-price">Rs {product.price.toLocaleString()}</span>
+                    <span class="pf-unit">{product.unit}</span>
+                  </div>
+                </div>
+
+                <p class="pf-desc">{product.description}</p>
+
+                <div class="pf-meta">
+                  <div class="pf-highlight">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    {product.highlight}
+                  </div>
+                  <div class={`pf-stock ${product.inStock ? 'pf-stock--in' : 'pf-stock--out'}`}>
+                    <span class="pf-stock-dot" aria-hidden="true"></span>
+                    {product.inStock ? 'In Stock' : 'Out of Stock'}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pf-actions">
+                <a
+                  href={whatsappLink(product.whatsappText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-accent pf-whatsapp"
+                  aria-label={`Order ${product.name} via WhatsApp`}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Order on WhatsApp
+                </a>
+                <a href={`tel:${site.phone}`} class="btn btn-secondary pf-call" aria-label="Call to order">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/></svg>
+                  Call
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Bulk notice -->
+        <div class="pf-bulk reveal">
+          <div class="pf-bulk-icon" aria-hidden="true">🚚</div>
+          <div class="pf-bulk-body">
+            <strong>Need bulk quantities for your hotel, restaurant, or business?</strong>
+            <p>We supply dairy products in bulk to businesses across Nawalpur with special pricing and guaranteed daily delivery. Get in touch to discuss your requirements.</p>
+          </div>
+          <a href={site.whatsappDefault} target="_blank" rel="noopener noreferrer" class="btn btn-primary pf-bulk-btn">
+            Discuss Bulk Order
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .pf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  @media (min-width: 768px) { .pf-grid { grid-template-columns: 1fr 1fr; } }
+
+  .pf-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .pf-card:hover { box-shadow: var(--shadow-xl); transform: translateY(-4px); }
+
+  .pf-tag {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+    background: var(--color-badge-bg);
+    border: 1px solid var(--color-badge-border);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    z-index: 1;
+  }
+
+  .pf-visual {
+    height: 200px;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-border) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pf-emoji {
+    font-size: 72px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 20px rgba(0,0,0,0.12));
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+
+  .pf-card:hover .pf-emoji { transform: scale(1.15) rotate(-5deg); }
+
+  .pf-body {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .pf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .pf-name {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .pf-name-np {
+    font-family: var(--font-nepali);
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 3px;
+  }
+
+  .pf-price-wrap { text-align: right; flex-shrink: 0; }
+
+  .pf-price {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .pf-unit {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .pf-desc { font-size: 15px; line-height: 1.65; color: var(--color-text-secondary); flex: 1; }
+
+  .pf-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .pf-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+    background: var(--color-badge-bg);
+    border: 1px solid var(--color-badge-border);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+  }
+
+  .pf-stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .pf-stock-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .pf-stock--in { color: var(--color-success); }
+  .pf-stock--in .pf-stock-dot { background: var(--color-success); }
+  .pf-stock--out { color: var(--color-text-secondary); }
+  .pf-stock--out .pf-stock-dot { background: var(--color-text-secondary); }
+
+  .pf-actions {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pf-whatsapp { flex: 1; justify-content: center; }
+  .pf-call { flex-shrink: 0; }
+
+  /* Bulk */
+  .pf-bulk {
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .pf-bulk {
+      flex-direction: row;
+      text-align: left;
+      align-items: center;
+    }
+  }
+
+  .pf-bulk-icon { font-size: 40px; flex-shrink: 0; }
+
+  .pf-bulk-body { flex: 1; }
+
+  .pf-bulk-body strong {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .pf-bulk-body p { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); margin: 0; }
+
+  .pf-bulk-btn { flex-shrink: 0; white-space: nowrap; }
+</style>

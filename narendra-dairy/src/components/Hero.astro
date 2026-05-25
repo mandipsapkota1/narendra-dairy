@@ -1,0 +1,817 @@
+---
+import { site } from '../content/site';
+---
+
+<section class="hero" id="hero" aria-label="Hero section">
+
+  <!-- Background layers -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-image">
+      <!-- PLACEHOLDER: Replace with a high-quality farm/landscape photo -->
+      <div class="hero-bg-placeholder"></div>
+    </div>
+    <div class="hero-bg-overlay"></div>
+    <!-- Decorative floating elements -->
+    <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="container hero-container">
+    <div class="hero-content">
+
+      <!-- Badge -->
+      <div class="hero-badge" aria-label="Established farm">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>Gaindakot-4, Nawalpur · Est. 2019</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="hero-headline">
+        <span class="hero-headline-line">Pure. Fresh.</span>
+        <span class="hero-headline-line hero-headline-line--accent">From Our Farm.</span>
+      </h1>
+
+      <!-- Nepali tagline -->
+      <p class="hero-nepali" lang="ne" aria-label="Shuddha, Taja, Prakritik (Pure, Fresh, Natural)">
+        {site.taglineNepali}
+      </p>
+
+      <!-- Subheading -->
+      <p class="hero-subtext">
+        Organic dairy products delivered fresh from our family farm in Nawalpur, Nepal.
+        <br class="hero-br" />
+        No preservatives. No chemicals. Just nature's best.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-ctas">
+        <a
+          href={site.whatsappDefault}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent btn-lg hero-cta-primary"
+          aria-label="Order via WhatsApp"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Order via WhatsApp
+        </a>
+
+        <a
+          href={`tel:${site.phone}`}
+          class="btn btn-ghost-white btn-lg hero-cta-secondary"
+          aria-label={`Call ${site.phone}`}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/>
+          </svg>
+          {site.phone}
+        </a>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="hero-trust" aria-label="Trust signals">
+        <div class="hero-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>100% Organic</span>
+        </div>
+        <span class="hero-trust-divider" aria-hidden="true">·</span>
+        <div class="hero-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Daily Fresh Delivery</span>
+        </div>
+        <span class="hero-trust-divider" aria-hidden="true">·</span>
+        <div class="hero-trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>100+ Happy Families</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hero image / visual side -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card-float hero-card-float--1">
+        <div class="hero-float-icon hero-float-icon--milk" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2 4H6L8 2z"/><path d="M6 6v14a1 1 0 001 1h10a1 1 0 001-1V6"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+        </div>
+        <div>
+          <strong>Fresh Milk</strong>
+          <span>Delivered Daily</span>
+        </div>
+      </div>
+      <div class="hero-card-float hero-card-float--2">
+        <div class="hero-float-icon hero-float-icon--ghee" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l1 4H4L5 4z"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 12v4"/><path d="M9 14h6"/></svg>
+        </div>
+        <div>
+          <strong>Pure Ghee</strong>
+          <span>Rs 1,200/kg</span>
+        </div>
+      </div>
+
+      <!-- 3D Milk Scene -->
+      <div class="hero-image-wrapper">
+        <div class="hero-milk-scene" aria-hidden="true">
+          <!-- Background farm hint -->
+          <div class="hms-bg"></div>
+
+          <!-- Large 3D Glass -->
+          <div class="hms-glass-wrap">
+            <div class="hms-scene">
+              <div class="hms-glass">
+                <div class="hms-glass-body">
+                  <div class="hms-liquid"></div>
+                  <div class="hms-foam"></div>
+                  <div class="hms-bubble hms-bubble--1"></div>
+                  <div class="hms-bubble hms-bubble--2"></div>
+                  <div class="hms-bubble hms-bubble--3"></div>
+                  <div class="hms-shine"></div>
+                  <div class="hms-shine-2"></div>
+                </div>
+                <div class="hms-base"></div>
+              </div>
+              <div class="hms-shadow"></div>
+            </div>
+
+            <!-- Floating milk drops -->
+            <div class="hms-drops">
+              <span class="hms-drop hms-drop--1"></span>
+              <span class="hms-drop hms-drop--2"></span>
+              <span class="hms-drop hms-drop--3"></span>
+              <span class="hms-drop hms-drop--4"></span>
+            </div>
+
+            <!-- Labels -->
+            <div class="hms-label-pure">100% Pure</div>
+            <div class="hms-label-np">शुद्ध दूध</div>
+          </div>
+
+          <!-- Mini product badges -->
+          <div class="hms-badge hms-badge--organic">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No Additives
+          </div>
+          <div class="hms-badge hms-badge--fresh">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Same-Day Fresh
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+<style>
+  /* ── HERO BASE ───────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 72px; /* nav height */
+  }
+
+  /* ── BACKGROUND ──────────────────────────────────────── */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg-image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-bg-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-dark) 0%,
+      var(--color-primary) 50%,
+      #1e5c3a 100%
+    );
+  }
+
+  .hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(13,40,24,0.85) 0%,
+      rgba(27,67,50,0.60) 50%,
+      rgba(13,40,24,0.40) 100%
+    );
+  }
+
+  /* Decorative orbs */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .hero-orb--1 {
+    width: 400px;
+    height: 400px;
+    background: var(--color-accent);
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+  }
+
+  .hero-orb--2 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-primary-light);
+    bottom: -80px;
+    left: 10%;
+    animation-delay: 3s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.05); }
+  }
+
+  /* Grain texture overlay */
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px;
+    pointer-events: none;
+  }
+
+  /* ── CONTAINER ───────────────────────────────────────── */
+  .hero-container {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-container {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+  }
+
+  /* ── CONTENT ─────────────────────────────────────────── */
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  /* Badge — animate in first */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    width: fit-content;
+
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 0ms forwards;
+  }
+
+  .hero-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  /* Headline */
+  .hero-headline {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    color: var(--color-text-inverse);
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+  }
+
+  .hero-headline-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 150ms forwards;
+  }
+
+  .hero-headline-line--accent {
+    color: var(--color-accent-light);
+    animation-delay: 250ms;
+  }
+
+  /* Nepali tagline */
+  .hero-nepali {
+    font-family: var(--font-nepali);
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 350ms forwards;
+  }
+
+  /* Subtext */
+  .hero-subtext {
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255,255,255,0.70);
+    max-width: 480px;
+
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 450ms forwards;
+  }
+
+  .hero-br { display: none; }
+  @media (min-width: 768px) { .hero-br { display: block; } }
+
+  /* CTA Buttons */
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+
+    opacity: 0;
+    transform: translateY(16px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 550ms forwards;
+  }
+
+  /* Trust signals */
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(255,255,255,0.10);
+
+    opacity: 0;
+    transform: translateY(12px);
+    animation: heroFadeUp var(--duration-slow) var(--ease-out) 700ms forwards;
+  }
+
+  .hero-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.65);
+  }
+
+  .hero-trust-item svg {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .hero-trust-divider {
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── VISUAL SIDE ─────────────────────────────────────── */
+  .hero-visual {
+    position: relative;
+    display: none;
+
+    opacity: 0;
+    animation: heroFadeIn var(--duration-slower) var(--ease-out) 400ms forwards;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-visual { display: block; }
+  }
+
+  .hero-image-wrapper {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+    border: 2px dashed rgba(255,255,255,0.20);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    color: rgba(255,255,255,0.40);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    min-height: 420px;
+  }
+
+  .hero-placeholder-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Floating cards */
+  .hero-card-float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background: rgba(250,250,247,0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-raised);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+
+  .hero-card-float > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-card-float strong {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+  }
+
+  .hero-card-float span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-float-emoji {
+    font-size: 22px;
+  }
+
+  .hero-card-float--1 {
+    top: 8%;
+    left: -20px;
+    animation-delay: 0s;
+  }
+
+  .hero-card-float--2 {
+    bottom: 12%;
+    right: -20px;
+    animation-delay: 2s;
+  }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── SCROLL HINT ─────────────────────────────────────── */
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: rgba(255,255,255,0.40);
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: var(--letter-spacing-wider);
+    text-transform: uppercase;
+
+    opacity: 0;
+    animation: heroFadeIn 1s var(--ease-out) 1200ms forwards;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.40), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── KEYFRAMES ───────────────────────────────────────── */
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── FLOATING CARD ICONS ─────────────────────────────── */
+  .hero-float-icon {
+    width: 34px; height: 34px;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hero-float-icon--milk {
+    background: linear-gradient(135deg, #e8f5f0, #c0ddd4);
+    color: var(--color-primary);
+  }
+
+  .hero-float-icon--ghee {
+    background: linear-gradient(135deg, #fdf6e3, #f5d899);
+    color: #a06820;
+  }
+
+  /* ── HERO MILK SCENE ─────────────────────────────────── */
+  .hero-milk-scene {
+    position: relative;
+    width: 100%; height: 100%;
+    min-height: 420px;
+    background: linear-gradient(160deg, rgba(27,67,50,0.60) 0%, rgba(13,40,24,0.80) 60%, rgba(8,28,18,0.90) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Subtle farm-field background hint */
+  .hms-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(27,67,50,0.8) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(212,160,23,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+
+  /* Main glass wrap */
+  .hms-glass-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hms-scene {
+    perspective: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: hmsBob 4s ease-in-out infinite;
+  }
+
+  @keyframes hmsBob {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  .hms-glass {
+    position: relative;
+    width: 120px;
+  }
+
+  .hms-glass-body {
+    position: relative;
+    width: 120px;
+    height: 160px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(240,252,248,0.72) 100%);
+    border: 2px solid rgba(255,255,255,0.90);
+    border-radius: 6px 6px 20px 20px;
+    overflow: hidden;
+    clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+    box-shadow:
+      inset -8px 0 18px rgba(0,0,0,0.06),
+      inset 8px 0 18px rgba(255,255,255,0.75),
+      0 8px 40px rgba(0,0,0,0.35),
+      0 0 60px rgba(255,255,255,0.08);
+  }
+
+  .hms-liquid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 86%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(248,253,251,1) 100%);
+    border-radius: 0 0 16px 16px;
+    animation: hmsWave 3.5s ease-in-out infinite;
+  }
+
+  @keyframes hmsWave {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    33%       { transform: translateY(-3px) scaleX(1.01); }
+    66%       { transform: translateY(-1px) scaleX(0.99); }
+  }
+
+  .hms-foam {
+    position: absolute;
+    top: 13%;
+    left: 5%; right: 5%;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.95;
+    animation: hmsFoam 4s ease-in-out infinite;
+  }
+
+  @keyframes hmsFoam {
+    0%, 100% { transform: scaleX(1); opacity: 0.95; }
+    50%       { transform: scaleX(0.94); opacity: 0.80; }
+  }
+
+  .hms-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.65);
+    animation: hmsBubbleRise 3s ease-in infinite;
+  }
+
+  .hms-bubble--1 { width: 6px; height: 6px; left: 20%; bottom: 20%; animation-delay: 0s; }
+  .hms-bubble--2 { width: 4px; height: 4px; left: 55%; bottom: 30%; animation-delay: 1.1s; }
+  .hms-bubble--3 { width: 5px; height: 5px; left: 75%; bottom: 15%; animation-delay: 2s; }
+
+  @keyframes hmsBubbleRise {
+    0%   { opacity: 0; transform: translateY(0); }
+    20%  { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-120px); }
+  }
+
+  .hms-shine {
+    position: absolute;
+    top: 10px; left: 16px;
+    width: 18px; height: 80px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 20px;
+    transform: rotate(-14deg);
+  }
+
+  .hms-shine-2 {
+    position: absolute;
+    top: 20px; left: 38px;
+    width: 8px; height: 40px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.02) 100%);
+    border-radius: 20px;
+    transform: rotate(-14deg);
+  }
+
+  .hms-base {
+    width: 88px; height: 14px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(255,255,255,0.88), rgba(255,255,255,0.55));
+    border-radius: 0 0 10px 10px;
+    border: 2px solid rgba(255,255,255,0.70);
+    border-top: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+
+  .hms-shadow {
+    width: 100px; height: 16px;
+    margin: 10px auto 0;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: hmsShadow 4s ease-in-out infinite;
+  }
+
+  @keyframes hmsShadow {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50%       { transform: scaleX(0.85); opacity: 0.65; }
+  }
+
+  /* Milk drops around glass */
+  .hms-drops { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+
+  .hms-drop {
+    position: absolute;
+    border-radius: 50% 50% 50% 0;
+    background: rgba(255,255,255,0.88);
+    animation: hmsDrop 3s ease-in infinite;
+    opacity: 0;
+  }
+
+  .hms-drop--1 { width: 10px; height: 12px; left: 22%; top: 28%; animation-delay: 0s; }
+  .hms-drop--2 { width: 7px;  height: 9px;  right: 20%; top: 35%; animation-delay: 0.9s; }
+  .hms-drop--3 { width: 8px;  height: 10px; left: 16%; top: 50%; animation-delay: 1.7s; }
+  .hms-drop--4 { width: 6px;  height: 8px;  right: 16%; top: 55%; animation-delay: 2.4s; }
+
+  @keyframes hmsDrop {
+    0%   { opacity: 0; transform: scale(0.4) translateY(-10px); }
+    20%  { opacity: 0.9; transform: scale(1) translateY(0); }
+    80%  { opacity: 0.4; transform: scale(0.8) translateY(16px); }
+    100% { opacity: 0; transform: scale(0.3) translateY(28px); }
+  }
+
+  /* Text labels inside scene */
+  .hms-label-pure {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: var(--space-4);
+    text-align: center;
+  }
+
+  .hms-label-np {
+    font-family: var(--font-nepali);
+    font-size: 20px;
+    color: rgba(212,160,23,0.80);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* Corner badges inside the scene */
+  .hms-badge {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    z-index: 4;
+  }
+
+  .hms-badge--organic {
+    top: var(--space-5);
+    left: var(--space-5);
+    background: rgba(27,67,50,0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  .hms-badge--fresh {
+    bottom: var(--space-5);
+    right: var(--space-5);
+    background: rgba(212,160,23,0.15);
+    border: 1px solid rgba(212,160,23,0.35);
+    color: rgba(212,160,23,0.95);
+    backdrop-filter: blur(8px);
+  }
+</style>

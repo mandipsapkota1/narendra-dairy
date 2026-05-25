@@ -1,0 +1,284 @@
+---
+const galleryItems = [
+  { id: 1, type: 'image', src: '/images/Owner.jpg', alt: 'Narendra Sapkota — Founder of Narendra Dairy Farm', caption: 'Our Founder', span: 'tall' },
+  { id: 2, type: 'dairy', theme: 'milk',   title: 'Fresh Farm Milk',   sub: 'Collected every dawn',        icon: 'milk',   span: 'square' },
+  { id: 3, type: 'dairy', theme: 'ghee',   title: 'Organic Desi Ghee', sub: 'Slow-cooked, chemical-free',  icon: 'ghee',   span: 'square' },
+  { id: 4, type: 'image', src: '/images/Logo.jpg', alt: 'Narendra Dairy Farm — Gaindakot, Nawalpur', caption: 'Our Brand', span: 'square' },
+  { id: 5, type: 'dairy', theme: 'butter', title: 'Pure White Butter',  sub: 'Churned from fresh cream',    icon: 'butter', span: 'square' },
+  { id: 6, type: 'dairy', theme: 'farm',   title: 'Nawalpur Farmlands', sub: 'Gaindakot-4, Nepal',          icon: 'farm',   span: 'square' },
+];
+---
+
+<section class="gallery-preview section" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+
+    <div class="gallery-header reveal">
+      <div>
+        <span class="section-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+          Our Farm
+        </span>
+        <h2 class="section-title" id="gallery-title">Life at Narendra Dairy Farm</h2>
+        <p class="section-subtitle">
+          A glimpse into our daily farm life — from sunrise milking to golden ghee.
+        </p>
+      </div>
+      <a href="/gallery" class="btn btn-secondary gallery-view-btn" aria-label="View full gallery">
+        View Full Gallery
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="gallery-grid reveal reveal-delay-1">
+      {galleryItems.map(item => (
+        <div class={`gallery-item gallery-item--${item.span} ${item.type === 'image' ? 'gallery-item--photo' : `gallery-item--theme gallery-item--${item.theme}`}`}>
+          {item.type === 'image' ? (
+            <img src={item.src} alt={item.alt} class="gallery-photo" loading="lazy" />
+          ) : (
+            <div class={`gallery-card-inner gallery-card-inner--${item.theme}`}>
+              <div class="gallery-art-icon" aria-hidden="true">
+                {item.icon === 'milk' && (
+                  <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="22" y="10" width="36" height="62" rx="8" fill="rgba(255,255,255,0.75)" stroke="rgba(255,255,255,0.95)" stroke-width="2"/>
+                    <rect x="22" y="40" width="36" height="32" rx="0" fill="rgba(255,255,255,0.92)" rx="0 0 8 8"/>
+                    <ellipse cx="40" cy="40" rx="16" ry="5" fill="white" opacity="0.9"/>
+                    <rect x="28" y="15" width="8" height="30" rx="4" fill="rgba(255,255,255,0.5)"/>
+                    <rect x="20" y="6" width="40" height="10" rx="5" fill="rgba(27,67,50,0.3)" stroke="rgba(27,67,50,0.2)" stroke-width="1"/>
+                    <ellipse cx="40" cy="80" rx="18" ry="5" fill="rgba(0,0,0,0.10)"/>
+                  </svg>
+                )}
+                {item.icon === 'ghee' && (
+                  <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="22" width="40" height="52" rx="10" fill="rgba(255,230,100,0.85)" stroke="rgba(212,160,23,0.60)" stroke-width="2"/>
+                    <rect x="20" y="46" width="40" height="28" rx="0" fill="rgba(230,180,30,0.88)" style="border-radius:0 0 10px 10px"/>
+                    <rect x="18" y="14" width="44" height="12" rx="6" fill="#c0862a" stroke="#a06820" stroke-width="1.5"/>
+                    <rect x="30" y="8" width="20" height="8" rx="4" fill="#d4a017"/>
+                    <rect x="26" y="26" width="6" height="24" rx="3" fill="rgba(255,255,255,0.40)"/>
+                    <text x="40" y="60" text-anchor="middle" font-family="serif" font-size="11" font-weight="bold" fill="rgba(120,76,16,0.85)">घी</text>
+                    <ellipse cx="40" cy="80" rx="18" ry="5" fill="rgba(212,160,23,0.18)"/>
+                  </svg>
+                )}
+                {item.icon === 'butter' && (
+                  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="44" width="64" height="8" rx="4" fill="rgba(220,220,215,0.70)" stroke="rgba(180,180,175,0.50)" stroke-width="1"/>
+                    <rect x="12" y="20" width="56" height="30" rx="6" fill="#f5e87a" stroke="rgba(200,170,20,0.40)" stroke-width="1.5"/>
+                    <rect x="12" y="20" width="56" height="12" rx="6" fill="#fffacc" stroke="none"/>
+                    <rect x="18" y="23" width="18" height="5" rx="3" fill="rgba(255,255,255,0.55)"/>
+                    <line x1="12" y1="36" x2="68" y2="36" stroke="rgba(180,140,20,0.35)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <ellipse cx="40" cy="58" rx="28" ry="5" fill="rgba(0,0,0,0.08)"/>
+                  </svg>
+                )}
+                {item.icon === 'farm' && (
+                  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="80" height="80" rx="6" fill="#87ceeb"/>
+                    <ellipse cx="40" cy="75" rx="45" ry="28" fill="#4a9e4a"/>
+                    <ellipse cx="20" cy="70" rx="25" ry="18" fill="#3a8a3a"/>
+                    <rect x="28" y="42" width="24" height="22" rx="2" fill="#c0392b"/>
+                    <polygon points="28,42 52,42 40,28" fill="#922b21"/>
+                    <rect x="34" y="52" width="12" height="12" rx="1" fill="#7a1a14"/>
+                    <ellipse cx="18" cy="58" rx="7" ry="5" fill="#f5f0e0" stroke="#c8b878" stroke-width="1"/>
+                    <circle cx="60" cy="20" r="8" fill="white" opacity="0.85"/>
+                    <circle cx="50" cy="16" r="6" fill="white" opacity="0.70"/>
+                  </svg>
+                )}
+              </div>
+              <div class="gallery-card-text">
+                <strong>{item.title}</strong>
+                <span>{item.sub}</span>
+              </div>
+            </div>
+          )}
+
+          <div class="gallery-overlay" aria-hidden="true">
+            <div class="gallery-overlay-content">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              {item.type === 'image' && (
+                <span class="gallery-caption">{item.caption}</span>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="gallery-footer reveal">
+      <a href="/gallery" class="btn btn-primary">
+        See All Photos
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .gallery-preview { background-color: var(--color-secondary); }
+
+  /* Header row */
+  .gallery-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .gallery-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  .gallery-view-btn {
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .gallery-view-btn { align-self: flex-end; }
+  }
+
+  /* Grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  /* Items */
+  .gallery-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1/1;
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gallery-item--tall { aspect-ratio: 3/4; }
+
+  @media (min-width: 768px) {
+    .gallery-item:first-child { grid-row: span 2; aspect-ratio: auto; }
+  }
+
+  /* Real photo */
+  .gallery-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform var(--duration-slower) var(--ease-out);
+  }
+
+  .gallery-item:hover .gallery-photo {
+    transform: scale(1.06);
+  }
+
+  /* Theme card backgrounds */
+  .gallery-card-inner--milk   { background: linear-gradient(145deg, #daf0e8 0%, #aad5c4 100%); }
+  .gallery-card-inner--ghee   { background: linear-gradient(145deg, #fef6e0 0%, #f5d680 100%); }
+  .gallery-card-inner--butter { background: linear-gradient(145deg, #fffce8 0%, #f5e880 100%); }
+  .gallery-card-inner--farm   { background: linear-gradient(180deg, #b8e0f5 0%, #8ecf88 60%, #5aaa5a 100%); }
+
+  .gallery-card-inner {
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-align: center;
+  }
+
+  .gallery-art-icon {
+    width: 80px;
+    height: 80px;
+    transition: transform var(--duration-base) var(--ease-spring);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  }
+
+  .gallery-art-icon svg { width: 100%; height: 100%; }
+
+  .gallery-item:hover .gallery-art-icon { transform: scale(1.12) translateY(-4px); }
+
+  .gallery-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .gallery-card-text strong {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  .gallery-card-text span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* Overlay */
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(27, 67, 50, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    backdrop-filter: blur(2px);
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .gallery-caption {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Footer */
+  .gallery-footer {
+    display: flex;
+    justify-content: center;
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import { awards } from '../content/site';
+---
+
+<section class="awards section" id="awards" aria-labelledby="awards-title">
+  <div class="container awards-container">
+
+    <div class="awards-content reveal">
+      <span class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+        Recognition
+      </span>
+      <h2 class="section-title" id="awards-title">Recognised for Quality &amp; Excellence</h2>
+      <p class="section-subtitle">
+        Our commitment to organic farming and community service has earned us Nepal's highest agricultural honours.
+      </p>
+    </div>
+
+    <div class="awards-cards">
+      {awards.map((award, i) => (
+        <article class={`award-card reveal reveal-delay-${i + 1}`} aria-label={award.title}>
+          <div class="award-year-badge" aria-label={`Year: ${award.year}`}>{award.year}</div>
+          <div class="award-icon" aria-hidden="true">{award.icon}</div>
+          <div class="award-body">
+            <h3 class="award-title">{award.title}</h3>
+            <p class="award-desc">{award.description}</p>
+          </div>
+          <div class="award-line" aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .awards { background-color: var(--color-background); }
+
+  .awards-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .awards-container { grid-template-columns: 1fr 1fr; }
+  }
+
+  .awards-content { display: flex; flex-direction: column; gap: var(--space-4); }
+
+  /* ── CARDS ───────────────────────────────────────────── */
+  .awards-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .award-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    overflow: hidden;
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .award-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .award-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+    border-radius: var(--radius-full) var(--radius-full) 0 0;
+  }
+
+  .award-year-badge {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-accent-dark);
+    background: var(--color-badge-bg);
+    border: 1px solid var(--color-badge-border);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .award-icon {
+    font-size: 44px;
+    line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 8px rgba(212,160,23,0.30));
+  }
+
+  .award-body { flex: 1; }
+
+  .award-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+    padding-right: var(--space-12);
+  }
+
+  .award-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .award-line {
+    position: absolute;
+    left: 0;
+    top: var(--space-6);
+    bottom: var(--space-6);
+    width: 3px;
+    background: linear-gradient(to bottom, var(--color-accent), transparent);
+    border-radius: var(--radius-full);
+  }
+</style>

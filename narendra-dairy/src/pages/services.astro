@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import CTA from '../components/CTA.astro';
+import { services } from '../content/services';
+import { site } from '../content/site';
+---
+
+<Layout
+  title="Our Services — Narendra Dairy Farm | Gaindakot, Nawalpur"
+  description="From daily milk home delivery to bulk supply for businesses — Narendra Dairy Farm offers flexible organic dairy services in Nawalpur, Nepal."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      title="Built Around"
+      titleAccent="Your Daily Needs."
+      subtitle="From morning milk subscriptions to bulk restaurant supply — every service designed around how real families and businesses actually live."
+      breadcrumb="Services"
+    />
+
+    <section class="services-full section" aria-label="All services">
+      <div class="container">
+
+        <div class="sf-grid">
+          {services.map((service, i) => (
+            <article class={`sf-card reveal reveal-delay-${(i % 3) + 1}`} aria-label={service.title}>
+              <div class="sf-icon-wrap" aria-hidden="true">
+                <div class="sf-icon" set:html={service.icon}></div>
+              </div>
+              <div class="sf-body">
+                <h2 class="sf-title">{service.title}</h2>
+                <p class="sf-desc">{service.description}</p>
+                <div class="sf-highlight">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  {service.highlight}
+                </div>
+              </div>
+              <a
+                href={site.whatsappDefault}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary sf-cta"
+                aria-label={`Enquire about ${service.title}`}
+              >
+                Enquire on WhatsApp
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="sf-why reveal">
+          <h2 class="section-title text-center">Why Families Choose Narendra Dairy Farm</h2>
+          <div class="sf-why-grid">
+            {[
+              { icon: "🌿", title: "Zero Chemicals", desc: "No preservatives, no additives — ever. What comes from our farm is what reaches your table." },
+              { icon: "⏰", title: "Before Sunrise Delivery", desc: "Milk collected in the early morning and delivered fresh, so you never start your day with stale dairy." },
+              { icon: "📞", title: "Instant WhatsApp Support", desc: "Message us and get a response in minutes. No hold music, no automated bots." },
+              { icon: "💰", title: "Fair Farm Pricing", desc: "Direct from farm to you — no middlemen, no markups. Premium quality at honest prices." },
+              { icon: "📦", title: "Flexible Quantities", desc: "Order a single litre or a hotel's monthly supply — we accommodate all scales." },
+              { icon: "🏆", title: "Award-Winning Quality", desc: "Nationally recognised for organic excellence two years running." },
+            ].map(w => (
+              <div class="sf-why-item reveal">
+                <span class="sf-why-icon" aria-hidden="true">{w.icon}</span>
+                <div>
+                  <strong>{w.title}</strong>
+                  <p>{w.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .sf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-16);
+  }
+
+  @media (min-width: 768px)  { .sf-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .sf-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sf-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .sf-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+  .sf-icon-wrap {
+    width: 56px;
+    height: 56px;
+    background: var(--color-primary-muted);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    transition: background-color var(--duration-base) var(--ease-out);
+    flex-shrink: 0;
+  }
+
+  .sf-card:hover .sf-icon-wrap { background: var(--color-primary); color: white; }
+
+  .sf-icon { width: 26px; height: 26px; }
+  .sf-icon :global(svg) { width: 26px; height: 26px; stroke: currentColor; }
+
+  .sf-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); }
+
+  .sf-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .sf-desc { font-size: 14px; line-height: 1.65; color: var(--color-text-secondary); flex: 1; }
+
+  .sf-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+    background: var(--color-badge-bg);
+    border: 1px solid var(--color-badge-border);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    width: fit-content;
+  }
+
+  .sf-cta { margin-top: var(--space-2); text-align: center; justify-content: center; }
+
+  /* Why grid */
+  .sf-why { padding-top: var(--space-16); border-top: 1px solid var(--color-border); }
+
+  .sf-why .section-title { margin-bottom: var(--space-10); }
+
+  .sf-why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px)  { .sf-why-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .sf-why-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .sf-why-item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    padding: var(--space-5);
+    background: var(--color-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .sf-why-icon { font-size: 28px; flex-shrink: 0; }
+
+  .sf-why-item strong {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .sf-why-item p { font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
+</style>

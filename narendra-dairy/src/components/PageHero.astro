@@ -1,0 +1,99 @@
+---
+export interface Props {
+  title: string;
+  titleAccent?: string;
+  subtitle?: string;
+  breadcrumb?: string;
+}
+const { title, titleAccent, subtitle, breadcrumb } = Astro.props;
+---
+
+<section class="page-hero" aria-label="Page header">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="container page-hero-container">
+    {breadcrumb && (
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{breadcrumb}</span>
+      </nav>
+    )}
+    <h1 class="page-hero-title">
+      {title}
+      {titleAccent && <span class="page-hero-accent">{titleAccent}</span>}
+    </h1>
+    {subtitle && <p class="page-hero-subtitle">{subtitle}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 120px 0 64px;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    z-index: 0;
+  }
+
+  .page-hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 70% 50%, rgba(212,160,23,0.12) 0%, transparent 60%);
+  }
+
+  .page-hero-container {
+    position: relative;
+    z-index: 1;
+    max-width: var(--container-narrow);
+  }
+
+  .page-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    color: rgba(255,255,255,0.50);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-breadcrumb a {
+    color: rgba(255,255,255,0.50);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .page-breadcrumb a:hover { color: white; }
+
+  .page-hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+  }
+
+  .page-hero-accent {
+    color: var(--color-accent-light);
+    display: block;
+  }
+
+  .page-hero-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    margin-top: var(--space-4);
+  }
+</style>

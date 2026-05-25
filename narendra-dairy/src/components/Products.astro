@@ -1,0 +1,610 @@
+---
+import { products } from '../content/products';
+import { site } from '../content/site';
+
+function whatsappLink(text: string) {
+  return `${site.whatsappBase}?text=${encodeURIComponent(text)}`;
+}
+---
+
+<section class="products section" id="products" aria-labelledby="products-title">
+  <div class="container">
+
+    <div class="section-header-center reveal">
+      <span class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+        Our Products
+      </span>
+      <h2 class="section-title" id="products-title">Farm-Fresh, Direct to You</h2>
+      <p class="section-subtitle">
+        Everything we produce comes from our own herd — no middlemen, no markup, no compromises.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {products.map((product, i) => (
+        <article
+          class={`product-card reveal reveal-delay-${i + 1}`}
+          aria-label={product.name}
+        >
+          {product.tag && (
+            <div class="product-tag" aria-label={`Tag: ${product.tag}`}>
+              {product.tag}
+            </div>
+          )}
+
+          {/* Product visual */}
+          <div
+            class={`product-visual${product.id === 1 ? ' product-visual--milk' : product.id === 3 ? ' product-visual--ghee' : ''}`}
+            style={
+              product.id === 1 ? 'background: linear-gradient(160deg, #daf0e8 0%, #b2dccb 100%);' :
+              product.id === 3 ? 'background: linear-gradient(160deg, #fef6e0 0%, #f5d98a 100%);' :
+              undefined
+            }
+          >
+            {product.id === 1 && (
+              <div class="milk-3d-wrap" aria-hidden="true">
+                <div class="milk-3d-scene">
+                  <div class="milk-glass">
+                    <div class="milk-glass-body">
+                      <div class="milk-liquid"></div>
+                      <div class="milk-foam"></div>
+                      <div class="milk-glass-shine"></div>
+                    </div>
+                    <div class="milk-glass-base"></div>
+                    <div class="milk-drops">
+                      <span class="milk-drop milk-drop--1"></span>
+                      <span class="milk-drop milk-drop--2"></span>
+                      <span class="milk-drop milk-drop--3"></span>
+                    </div>
+                  </div>
+                  <div class="milk-shadow" aria-hidden="true"></div>
+                </div>
+              </div>
+            )}
+            {product.id === 3 && (
+              <div class="ghee-jar-wrap" aria-hidden="true">
+                <div class="ghee-jar">
+                  <div class="ghee-jar-lid"></div>
+                  <div class="ghee-jar-body">
+                    <div class="ghee-liquid"></div>
+                    <div class="ghee-label">
+                      <span>GHEE</span>
+                      <span class="ghee-label-np">घिउ</span>
+                    </div>
+                    <div class="ghee-shine"></div>
+                  </div>
+                  <div class="ghee-glow" aria-hidden="true"></div>
+                </div>
+              </div>
+            )}
+            {product.id !== 1 && product.id !== 3 && (
+              <div class="product-emoji" aria-hidden="true">{product.emoji}</div>
+            )}
+          </div>
+
+          <!-- Info -->
+          <div class="product-info">
+            <div class="product-name-row">
+              <div>
+                <h3 class="product-name">{product.name}</h3>
+                <p class="product-name-np" lang="ne">{product.nameNepali}</p>
+              </div>
+              <div class="product-price-wrap">
+                <span class="product-price">Rs {product.price.toLocaleString()}</span>
+                <span class="product-unit">{product.unit}</span>
+              </div>
+            </div>
+
+            <p class="product-desc">{product.description}</p>
+
+            <div class="product-highlight">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              {product.highlight}
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="product-footer">
+            <a
+              href={whatsappLink(product.whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary product-order-btn"
+              aria-label={`Order ${product.name} via WhatsApp`}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Order via WhatsApp
+            </a>
+            <a
+              href={`tel:${site.phone}`}
+              class="btn btn-secondary product-call-btn"
+              aria-label={`Call to order ${product.name}: ${site.phone}`}
+              title={site.phone}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="products-footer reveal">
+      <p>Need bulk orders for hotels, restaurants or events?</p>
+      <a href={site.whatsappDefault} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Discuss Bulk Pricing
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .products {
+    background-color: var(--color-secondary);
+  }
+
+  .section-header-center {
+    margin-bottom: var(--space-12);
+  }
+
+  /* ── GRID ────────────────────────────────────────────── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  @media (min-width: 600px) {
+    .products-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ── CARD ────────────────────────────────────────────── */
+  .product-card {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: var(--color-primary-light);
+  }
+
+  /* Tag */
+  .product-tag {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+    background: var(--color-badge-bg);
+    border: 1px solid var(--color-badge-border);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    z-index: var(--z-raised);
+  }
+
+  /* Visual */
+  .product-visual {
+    height: 140px;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-border) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-emoji {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.10));
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+
+  .product-card:hover .product-emoji {
+    transform: scale(1.12) rotate(-3deg);
+  }
+
+  /* Info */
+  .product-info {
+    padding: var(--space-5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .product-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .product-name {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .product-name-np {
+    font-family: var(--font-nepali);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  .product-price-wrap {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .product-price {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .product-unit {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    flex: 1;
+  }
+
+  .product-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary-light);
+  }
+
+  .product-highlight svg { flex-shrink: 0; color: var(--color-primary); }
+
+  /* Footer */
+  .product-footer {
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .product-order-btn {
+    flex: 1;
+    font-size: 12px;
+    padding: 11px 14px;
+  }
+
+  .product-call-btn {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+  }
+
+  /* Footer CTA */
+  .products-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .products-footer p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    color: var(--color-text-secondary);
+  }
+
+  /* ── MILK VISUAL ZONE ───────────────────────────────── */
+  .product-visual--milk {
+    background: linear-gradient(160deg, #e8f5f0 0%, #d0eadf 50%, #b8ddd0 100%);
+    cursor: pointer;
+  }
+
+  .milk-3d-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .milk-3d-scene {
+    perspective: 600px;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+  }
+
+  .milk-glass {
+    position: relative;
+    width: 56px;
+    transform-style: preserve-3d;
+  }
+
+  .milk-glass-body {
+    position: relative;
+    width: 56px;
+    height: 72px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(240,248,245,0.70) 100%);
+    border: 1.5px solid rgba(255,255,255,0.90);
+    border-radius: 4px 4px 10px 10px;
+    overflow: hidden;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.06), inset 4px 0 8px rgba(255,255,255,0.80), 0 4px 16px rgba(27,67,50,0.18);
+    clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+  }
+
+  .milk-liquid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 82%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(248,252,250,0.98) 100%);
+    border-radius: 0 0 8px 8px;
+    animation: milkWave 3s ease-in-out infinite;
+  }
+
+  @keyframes milkWave {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-2px) scaleX(1.01); }
+  }
+
+  .milk-foam {
+    position: absolute;
+    top: 14%;
+    left: 4%; right: 4%;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: foamBubble 4s ease-in-out infinite;
+  }
+
+  @keyframes foamBubble {
+    0%, 100% { transform: scaleX(1); opacity: 0.9; }
+    50% { transform: scaleX(0.96); opacity: 0.75; }
+  }
+
+  .milk-glass-shine {
+    position: absolute;
+    top: 6px; left: 8px;
+    width: 10px; height: 40px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.10) 100%);
+    border-radius: var(--radius-full);
+    transform: rotate(-12deg);
+  }
+
+  .milk-glass-base {
+    width: 40px;
+    height: 8px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, rgba(255,255,255,0.60), rgba(255,255,255,0.90), rgba(255,255,255,0.60));
+    border-radius: 0 0 6px 6px;
+    border: 1.5px solid rgba(255,255,255,0.70);
+    border-top: none;
+  }
+
+  .milk-drops {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+
+  .milk-drop {
+    position: absolute;
+    border-radius: 50% 50% 50% 0;
+    background: rgba(255,255,255,0.85);
+    animation: dropFall 2.8s ease-in infinite;
+    opacity: 0;
+  }
+
+  .milk-drop--1 { width: 5px; height: 6px; left: -8px; top: 20px; animation-delay: 0s; }
+  .milk-drop--2 { width: 4px; height: 5px; right: -6px; top: 32px; animation-delay: 1s; }
+  .milk-drop--3 { width: 3px; height: 4px; left: -4px; top: 48px; animation-delay: 1.8s; }
+
+  @keyframes dropFall {
+    0% { opacity: 0; transform: translateY(-4px) scale(0.6); }
+    20% { opacity: 0.9; transform: translateY(0) scale(1); }
+    80% { opacity: 0.5; transform: translateY(10px) scale(0.8); }
+    100% { opacity: 0; transform: translateY(16px) scale(0.4); }
+  }
+
+  .milk-shadow {
+    width: 50px;
+    height: 8px;
+    margin: 6px auto 0;
+    background: radial-gradient(ellipse at center, rgba(27,67,50,0.22) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes shadowPulse {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(0.92); opacity: 0.7; }
+  }
+
+  /* ── GHEE JAR VISUAL ZONE ───────────────────────────── */
+  .product-visual--ghee {
+    background: linear-gradient(160deg, #fdf6e3 0%, #faebc6 50%, #f5d899 100%);
+  }
+
+  .ghee-jar-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghee-jar {
+    position: relative;
+    width: 60px;
+    animation: gheeFloat 3.5s ease-in-out infinite;
+  }
+
+  @keyframes gheeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .ghee-jar-lid {
+    width: 56px;
+    height: 10px;
+    background: linear-gradient(180deg, #c0862a 0%, #a06820 100%);
+    border-radius: 4px 4px 2px 2px;
+    margin: 0 auto 0;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(160,104,32,0.40);
+  }
+
+  .ghee-jar-lid::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 5px;
+    background: #d4a017;
+    border-radius: var(--radius-full);
+  }
+
+  .ghee-jar-body {
+    width: 60px;
+    height: 68px;
+    background: linear-gradient(160deg, rgba(255,240,180,0.80) 0%, rgba(250,220,110,0.70) 100%);
+    border: 1.5px solid rgba(212,160,23,0.50);
+    border-radius: 4px 4px 12px 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset -6px 0 12px rgba(180,130,20,0.12), 0 4px 16px rgba(212,160,23,0.25);
+  }
+
+  .ghee-liquid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70%;
+    background: linear-gradient(180deg, rgba(255,210,60,0.88) 0%, rgba(230,180,30,0.96) 100%);
+    border-radius: 0 0 10px 10px;
+    animation: gheeWave 4s ease-in-out infinite;
+  }
+
+  @keyframes gheeWave {
+    0%, 100% { transform: scaleX(1) translateY(0); }
+    50% { transform: scaleX(1.015) translateY(-1px); }
+  }
+
+  .ghee-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .ghee-label span:first-child {
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #7a4e10;
+    text-transform: uppercase;
+  }
+
+  .ghee-label-np {
+    font-family: var(--font-nepali);
+    font-size: 9px;
+    color: rgba(120,76,16,0.75);
+  }
+
+  .ghee-shine {
+    position: absolute;
+    top: 6px; left: 8px;
+    width: 8px; height: 36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.60) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: var(--radius-full);
+    transform: rotate(-10deg);
+  }
+
+  .ghee-glow {
+    position: absolute;
+    bottom: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 50px; height: 10px;
+    background: radial-gradient(ellipse at center, rgba(212,160,23,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.product-visual--milk').forEach(visual => {
+    const scene = visual.querySelector<HTMLElement>('.milk-3d-scene');
+    if (!scene) return;
+
+    visual.addEventListener('mousemove', (e: MouseEvent) => {
+      const rect = visual.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      scene.style.transform = `perspective(600px) rotateY(${x * 28}deg) rotateX(${-y * 20}deg) scale3d(1.06,1.06,1.06)`;
+    });
+
+    visual.addEventListener('mouseleave', () => {
+      scene.style.transform = 'perspective(600px) rotateY(0deg) rotateX(0deg) scale3d(1,1,1)';
+    });
+  });
+</script>

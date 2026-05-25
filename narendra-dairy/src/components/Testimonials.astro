@@ -1,0 +1,170 @@
+---
+import { testimonials } from '../content/site';
+---
+
+<section class="testimonials section" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+
+    <div class="section-header-center reveal">
+      <span class="section-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+        Customer Stories
+      </span>
+      <h2 class="section-title" id="testimonials-title">Trusted by Families Across Nawalpur</h2>
+      <p class="section-subtitle">
+        Real words from real customers who've made Narendra Dairy Farm part of their daily lives.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      {testimonials.map((t, i) => (
+        <article class={`testi-card reveal reveal-delay-${i + 1}`} aria-label={`Review by ${t.name}`}>
+
+          <!-- Stars -->
+          <div class="testi-stars" aria-label={`${t.rating} out of 5 stars`}>
+            {Array.from({ length: 5 }).map((_, j) => (
+              <svg
+                width="16" height="16" viewBox="0 0 24 24"
+                fill={j < t.rating ? 'currentColor' : 'none'}
+                stroke="currentColor" stroke-width="1.5"
+                class={`testi-star ${j < t.rating ? 'testi-star--filled' : ''}`}
+                aria-hidden="true"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote icon -->
+          <div class="testi-quote-mark" aria-hidden="true">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor">
+              <path d="M0 24V14.4C0 6.4 4.8 1.6 14.4 0L16 3.2C11.2 4.8 8 7.2 7.2 12H12V24H0ZM20 24V14.4C20 6.4 24.8 1.6 34.4 0L36 3.2C31.2 4.8 28 7.2 27.2 12H32V24H20Z" opacity="0.12"/>
+            </svg>
+          </div>
+
+          <blockquote class="testi-comment">
+            "{t.comment}"
+          </blockquote>
+
+          <footer class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">
+              {t.name.charAt(0)}
+            </div>
+            <div>
+              <strong class="testi-name">{t.name}</strong>
+              <span class="testi-location">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {t.location}
+              </span>
+            </div>
+          </footer>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .testimonials { background-color: var(--color-secondary); }
+
+  .section-header-center { margin-bottom: var(--space-12); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 640px)  { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ── CARD ────────────────────────────────────────────── */
+  .testi-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: relative;
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .testi-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  /* Stars */
+  .testi-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .testi-star { color: var(--color-border-strong); }
+  .testi-star--filled { color: var(--color-star); }
+
+  /* Quote mark */
+  .testi-quote-mark {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    color: var(--color-primary);
+    opacity: 0.15;
+  }
+
+  /* Comment */
+  .testi-comment {
+    font-family: var(--font-heading);
+    font-size: clamp(15px, 1.5vw, 17px);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    flex: 1;
+    quotes: none;
+  }
+
+  /* Author */
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: var(--font-weight-bold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+  }
+
+  .testi-location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+</style>

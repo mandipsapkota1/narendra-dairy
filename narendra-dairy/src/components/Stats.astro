@@ -1,0 +1,144 @@
+---
+import { stats } from '../content/site';
+---
+
+<section class="stats-section" id="stats" aria-label="Farm statistics">
+  <div class="stats-bg" aria-hidden="true"></div>
+  <div class="container stats-container">
+
+    {stats.map((stat, i) => (
+      <div class={`stat-item reveal reveal-delay-${i + 1}`}>
+        <span
+          class="stat-value"
+          data-target={stat.value}
+          data-suffix={stat.suffix}
+          aria-label={`${stat.value}${stat.suffix} ${stat.label}`}
+        >
+          0{stat.suffix}
+        </span>
+        <span class="stat-label">{stat.label}</span>
+        <span class="stat-label-np" lang="ne">{stat.labelNepali}</span>
+      </div>
+    ))}
+
+  </div>
+</section>
+
+<script>
+  function animateCounter(el: Element) {
+    const target = parseInt(el.getAttribute('data-target') || '0', 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1800;
+    const start = performance.now();
+
+    function update(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  document.querySelectorAll('.stat-value').forEach(el => observer.observe(el));
+</script>
+
+<style>
+  .stats-section {
+    position: relative;
+    padding: var(--section-padding-mobile);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px)  { .stats-section { padding: var(--section-padding-tablet); } }
+  @media (min-width: 1200px) { .stats-section { padding: var(--section-padding); } }
+
+  .stats-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    z-index: 0;
+  }
+
+  .stats-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(212,160,23,0.15) 0%, transparent 60%),
+                      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.04) 0%, transparent 50%);
+  }
+
+  .stats-container {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8) var(--space-4);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .stats-container {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .stat-item:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-3px);
+  }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--color-accent-light);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .stat-label-np {
+    font-family: var(--font-nepali);
+    font-size: 12px;
+    color: rgba(255,255,255,0.40);
+  }
+</style>

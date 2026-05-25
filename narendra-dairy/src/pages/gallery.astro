@@ -1,0 +1,229 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import CTA from '../components/CTA.astro';
+
+const galleryItems = [
+  // Farm Life
+  { id: 1, src: '/images/Owner.jpg',                                                                                  caption: 'Narendra Sapkota — Our Founder',       category: 'farm-life',  local: true  },
+  { id: 2, src: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Healthy herd grazing freely',           category: 'farm-life',  local: false },
+  { id: 3, src: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Golden farmlands at sunrise',           category: 'farm-life',  local: false },
+  { id: 4, src: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Gaindakot farmlands at dawn',           category: 'farm-life',  local: false },
+  // Products
+  { id: 5, src: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=700&h=700&fit=crop&q=80&auto=format',   caption: 'Fresh organic milk — collected daily',  category: 'products',   local: false },
+  { id: 6, src: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&h=700&fit=crop&q=80&auto=format',   caption: 'Pure milk — no additives',              category: 'products',   local: false },
+  { id: 7, src: 'https://images.unsplash.com/photo-1573812461383-e5f8b759d12e?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Organic ghee — slow-cooked',            category: 'products',   local: false },
+  { id: 8, src: 'https://images.unsplash.com/photo-1589985269102-ff38adf6f00d?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Pure white butter — farm churned',      category: 'products',   local: false },
+  // Delivery
+  { id: 9, src: 'https://images.unsplash.com/photo-1686657429079-95d763456dbd?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Farm-to-door delivery, every morning', category: 'delivery',   local: false },
+  { id:10, src: 'https://images.unsplash.com/photo-1523473827533-2a64d0d36748?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Packed fresh for delivery',             category: 'delivery',   local: false },
+  { id:11, src: 'https://images.unsplash.com/photo-1603938877864-759efee3a128?w=700&h=700&fit=crop&q=80&auto=format', caption: 'Daily delivery across Nawalpur',       category: 'delivery',   local: false },
+  { id:12, src: '/images/Logo.jpg',                                                                                   caption: 'Narendra Dairy Farm — Gaindakot',       category: 'farm-life',  local: true  },
+];
+---
+
+<Layout
+  title="Farm Gallery — Narendra Dairy Farm | Life at Our Farm"
+  description="A visual journey through Narendra Dairy Farm — from morning milking to golden ghee production in Gaindakot-4, Nawalpur, Nepal."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      title="Life at"
+      titleAccent="Narendra Dairy Farm."
+      subtitle="A window into our daily farm life — the animals, the people, and the products that make it all possible."
+      breadcrumb="Gallery"
+    />
+
+    <section class="gallery-full section" aria-label="Farm gallery">
+      <div class="container">
+
+        <!-- Filter tabs -->
+        <div class="gallery-filters reveal" role="tablist" aria-label="Filter gallery">
+          {["All", "Farm Life", "Products", "Delivery"].map((tab, i) => (
+            <button
+              class={`gallery-filter-btn ${i === 0 ? 'gallery-filter-btn--active' : ''}`}
+              data-filter={tab.toLowerCase().replace(' ', '-')}
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        <!-- Grid -->
+        <div class="gallery-full-grid reveal reveal-delay-1" id="gallery-grid">
+          {galleryItems.map(item => (
+            <div
+              class="gf-item"
+              data-category={item.category}
+              aria-label={item.caption}
+            >
+              <img
+                src={item.src}
+                alt={item.caption}
+                class={`gf-photo ${item.local ? 'gf-photo--local' : ''}`}
+                loading="lazy"
+                width="700"
+                height="700"
+              />
+              <div class="gf-overlay" aria-hidden="true">
+                <p class="gf-caption">{item.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p class="gallery-note reveal">
+          📸 More photos coming soon — follow us on
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+          and
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          for daily farm updates.
+        </p>
+
+      </div>
+    </section>
+
+    <CTA />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+  const items      = document.querySelectorAll<HTMLElement>('.gf-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter!;
+
+      filterBtns.forEach(b => {
+        b.classList.remove('gallery-filter-btn--active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('gallery-filter-btn--active');
+      btn.setAttribute('aria-selected', 'true');
+
+      items.forEach(item => {
+        const cat = item.dataset.category!;
+        const show = filter === 'all' || cat === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  /* Filters */
+  .gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
+  }
+
+  .gallery-filter-btn {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+  }
+
+  .gallery-filter-btn:hover,
+  .gallery-filter-btn--active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+  }
+
+  /* Grid */
+  .gallery-full-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+  }
+
+  @media (min-width: 640px)  { .gallery-full-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); } }
+  @media (min-width: 1024px) { .gallery-full-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Item */
+  .gf-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--color-border);
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .gf-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Photo */
+  .gf-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform var(--duration-slower) var(--ease-out);
+  }
+
+  .gf-photo--local { object-position: center top; }
+
+  .gf-item:hover .gf-photo { transform: scale(1.07); }
+
+  /* Overlay */
+  .gf-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,40,24,0.82) 0%, rgba(13,40,24,0.20) 50%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .gf-item:hover .gf-overlay { opacity: 1; }
+
+  .gf-caption {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: white;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Note */
+  .gallery-note {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .gallery-note a {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+  }
+</style>

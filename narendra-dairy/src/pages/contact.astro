@@ -1,0 +1,686 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHero from '../components/PageHero.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../content/site';
+---
+
+<Layout
+  title="Contact Us — Narendra Dairy Farm | Order Fresh Dairy"
+  description="Contact Narendra Dairy Farm in Gaindakot-4, Nawalpur. Order via WhatsApp at +977 9845199173 or fill in our contact form."
+>
+  <Navbar />
+  <main>
+    <PageHero
+      title="We're Always"
+      titleAccent="Just a Message Away."
+      subtitle="Order dairy products, enquire about subscriptions, or just say hello. We respond within minutes on WhatsApp."
+      breadcrumb="Contact"
+    />
+
+    <section class="contact-page section" aria-label="Contact page">
+      <div class="container cp-container">
+
+        <!-- Quick contact cards -->
+        <div class="cp-quick-grid reveal">
+          {[
+            {
+              icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`,
+              color: '#25D366',
+              label: "WhatsApp",
+              value: site.phone,
+              cta: "Message Now",
+              href: site.whatsappDefault,
+              external: true,
+            },
+            {
+              icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/></svg>`,
+              color: 'var(--color-primary)',
+              label: "Phone",
+              value: site.phone,
+              cta: "Call Now",
+              href: `tel:${site.phone}`,
+              external: false,
+            },
+            {
+              icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+              color: 'var(--color-accent-dark)',
+              label: "Email",
+              value: site.email,
+              cta: "Send Email",
+              href: `mailto:${site.email}`,
+              external: false,
+            },
+            {
+              icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+              color: 'var(--color-primary-light)',
+              label: "Location",
+              value: site.address,
+              cta: "Get Directions",
+              href: "https://www.google.com/maps/search/Gaindakot+Nawalpur+Nepal",
+              external: true,
+            },
+          ].map(card => (
+            <a
+              href={card.href}
+              target={card.external ? "_blank" : undefined}
+              rel={card.external ? "noopener noreferrer" : undefined}
+              class="cp-card"
+              aria-label={`${card.label}: ${card.value}`}
+            >
+              <div class="cp-card-icon" style={`color: ${card.color}; background: ${card.color}22`} aria-hidden="true" set:html={card.icon}></div>
+              <strong>{card.label}</strong>
+              <span>{card.value}</span>
+              <div class="cp-card-cta">{card.cta} →</div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Form + sidebar -->
+        <div class="cp-main">
+
+          <!-- Form -->
+          <div class="cp-form-wrap reveal reveal-delay-1">
+            <div class="cp-form-header">
+              <h2 class="cp-form-title">Send a Message</h2>
+              <p class="cp-form-sub">Fill in your details and your message will open directly in WhatsApp — we'll reply within minutes.</p>
+            </div>
+
+            <!-- Success state (hidden by default) -->
+            <div id="cp-success" class="cp-success" aria-live="polite" hidden>
+              <div class="cp-success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <strong>WhatsApp is opening!</strong>
+                <p>Your message is pre-filled. Just tap Send in WhatsApp.</p>
+              </div>
+            </div>
+
+            <form id="cp-form" class="cp-form" novalidate>
+              <div class="cp-form-row">
+                <div class="form-group">
+                  <label for="cp-name" class="form-label">Full Name <span class="form-required" aria-label="required">*</span></label>
+                  <input type="text" id="cp-name" class="form-input" placeholder="Narendra Sapkota" required autocomplete="name" />
+                  <span class="form-error" id="cp-name-error" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cp-phone" class="form-label">Phone Number <span class="form-required" aria-label="required">*</span></label>
+                  <input type="tel" id="cp-phone" class="form-input" placeholder="+977 98XXXXXXXX" required autocomplete="tel" />
+                  <span class="form-error" id="cp-phone-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cp-location" class="form-label">Delivery Location</label>
+                <input type="text" id="cp-location" class="form-input" placeholder="Ward, Tole or VDC/Municipality" autocomplete="address-level2" />
+              </div>
+
+              <div class="form-group">
+                <label for="cp-interest" class="form-label">I'm interested in</label>
+                <div class="form-select-wrap">
+                  <select id="cp-interest" class="form-input form-select">
+                    <option value="">— Select a product or service —</option>
+                    <option>🥛 Fresh Milk — Daily Subscription</option>
+                    <option>🧈 Pure Butter</option>
+                    <option>🫙 Organic Ghee</option>
+                    <option>🌱 Organic Manure</option>
+                    <option>🏨 Bulk Supply for Business / Hotel</option>
+                    <option>❓ General Enquiry</option>
+                  </select>
+                  <svg class="form-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cp-msg" class="form-label">Message</label>
+                <textarea id="cp-msg" class="form-input form-textarea" rows="5" placeholder="Tell us your requirements, delivery address, quantity, or any questions…"></textarea>
+                <span class="form-hint">Be as detailed as possible — this helps us serve you faster.</span>
+              </div>
+
+              <div class="cp-form-actions">
+                <button type="submit" class="btn btn-primary btn-lg cp-submit" id="cp-submit-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  <span id="cp-submit-label">Open in WhatsApp</span>
+                </button>
+                <p class="cp-form-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Your info is only shared via WhatsApp — no data is stored.
+                </p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="cp-sidebar reveal reveal-delay-2">
+
+            <!-- Owner card with real photo -->
+            <div class="cp-owner-card">
+              <div class="cp-owner-photo-wrap">
+                <img src="/images/Owner.jpg" alt="Narendra Sapkota — Farm Owner" class="cp-owner-photo" width="80" height="80" loading="lazy" />
+              </div>
+              <div class="cp-owner-info">
+                <strong>{site.owner}</strong>
+                <span>Founder & Farm Owner</span>
+                <a href={`tel:${site.phone}`} class="cp-owner-phone">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/></svg>
+                  {site.phone}
+                </a>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="cp-sidebar-card">
+              <h3>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Business Hours
+              </h3>
+              <ul class="cp-hours">
+                <li>
+                  <span>Mon – Sun</span>
+                  <strong class="cp-hours-open">6:00 AM – 8:00 PM</strong>
+                </li>
+                <li>
+                  <span>WhatsApp</span>
+                  <strong class="cp-hours-always">Always Open</strong>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Delivery area -->
+            <div class="cp-sidebar-card">
+              <h3>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                Delivery Area
+              </h3>
+              <div class="cp-delivery">
+                {['Gaindakot', 'Kawasoti', 'Nawalpur areas', 'Bulk: countrywide'].map(area => (
+                  <div class="cp-delivery-item">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {area}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Quote card -->
+            <div class="cp-sidebar-card cp-sidebar-card--dark">
+              <p lang="ne" class="cp-sidebar-nepali">"हाम्रो उत्पादन, हाम्रो गर्व।"</p>
+              <p class="cp-sidebar-translate">"Our products, our pride."</p>
+              <cite>— Narendra Sapkota</cite>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const form        = document.getElementById('cp-form') as HTMLFormElement;
+  const successBox  = document.getElementById('cp-success') as HTMLElement;
+  const submitBtn   = document.getElementById('cp-submit-btn') as HTMLButtonElement;
+  const submitLabel = document.getElementById('cp-submit-label') as HTMLSpanElement;
+
+  function showError(inputId: string, errorId: string, msg: string) {
+    const input = document.getElementById(inputId) as HTMLInputElement;
+    const error = document.getElementById(errorId) as HTMLSpanElement;
+    input.classList.add('form-input--error');
+    error.textContent = msg;
+  }
+
+  function clearError(inputId: string, errorId: string) {
+    const input = document.getElementById(inputId) as HTMLInputElement;
+    const error = document.getElementById(errorId) as HTMLSpanElement;
+    input.classList.remove('form-input--error');
+    error.textContent = '';
+  }
+
+  // Live clear errors on input
+  document.getElementById('cp-name')?.addEventListener('input', () => clearError('cp-name', 'cp-name-error'));
+  document.getElementById('cp-phone')?.addEventListener('input', () => clearError('cp-phone', 'cp-phone-error'));
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name     = (document.getElementById('cp-name') as HTMLInputElement).value.trim();
+      const phone    = (document.getElementById('cp-phone') as HTMLInputElement).value.trim();
+      const location = (document.getElementById('cp-location') as HTMLInputElement).value.trim();
+      const interest = (document.getElementById('cp-interest') as HTMLSelectElement).value;
+      const msg      = (document.getElementById('cp-msg') as HTMLTextAreaElement).value.trim();
+
+      let valid = true;
+      clearError('cp-name', 'cp-name-error');
+      clearError('cp-phone', 'cp-phone-error');
+
+      if (!name) { showError('cp-name', 'cp-name-error', 'Please enter your name.'); valid = false; }
+      if (!phone) { showError('cp-phone', 'cp-phone-error', 'Please enter your phone number.'); valid = false; }
+
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Opening WhatsApp…';
+
+      const text = [
+        `Hello Narendra Dairy Farm! 👋`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        location ? `Delivery Location: ${location}` : '',
+        interest ? `Interested in: ${interest}` : '',
+        msg ? `Message: ${msg}` : '',
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/9779845199173?text=${encodeURIComponent(text)}`, '_blank');
+
+      successBox.hidden = false;
+      form.style.opacity = '0.4';
+      form.style.pointerEvents = 'none';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Open in WhatsApp';
+        form.style.opacity = '';
+        form.style.pointerEvents = '';
+        successBox.hidden = true;
+        form.reset();
+      }, 6000);
+    });
+  }
+</script>
+
+<style>
+  .cp-container { display: flex; flex-direction: column; gap: var(--space-12); }
+
+  /* ── QUICK CARDS ─────────────────────────────────────── */
+  .cp-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) { .cp-quick-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .cp-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+  }
+
+  .cp-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    border-color: var(--color-primary-light);
+  }
+
+  .cp-card-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-1);
+  }
+
+  .cp-card-icon :global(svg) { width: 22px; height: 22px; }
+
+  .cp-card strong {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+  }
+
+  .cp-card span {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+    word-break: break-all;
+  }
+
+  .cp-card-cta {
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-top: var(--space-1);
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  /* ── MAIN ROW ────────────────────────────────────────── */
+  .cp-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) { .cp-main { grid-template-columns: 5fr 3fr; gap: var(--space-10); } }
+
+  /* ── FORM CARD ───────────────────────────────────────── */
+  .cp-form-wrap {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cp-form-header { margin-bottom: var(--space-7); }
+
+  .cp-form-title {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-heading);
+    color: var(--color-text-primary);
+    line-height: 1.15;
+    margin-bottom: var(--space-2);
+  }
+
+  .cp-form-sub {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  /* Success box */
+  .cp-success {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    background: #e8f5e9;
+    border: 1.5px solid #66bb6a;
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-5);
+    animation: successSlide 0.35s var(--ease-out);
+  }
+
+  @keyframes successSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cp-success-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: #43a047;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cp-success strong {
+    font-size: 15px;
+    font-weight: var(--font-weight-bold);
+    color: #1b5e20;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .cp-success p {
+    font-size: 13px;
+    color: #2e7d32;
+    margin: 0;
+  }
+
+  /* Form */
+  .cp-form { display: flex; flex-direction: column; gap: var(--space-5); }
+
+  .cp-form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) { .cp-form-row { grid-template-columns: 1fr 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: var(--space-1); }
+
+  .form-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .form-required { color: var(--color-primary); margin-left: 1px; }
+
+  .form-input {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-text-primary);
+    background: var(--color-secondary);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+    width: 100%;
+  }
+
+  .form-input::placeholder { color: var(--color-text-muted, var(--color-text-secondary)); opacity: 0.7; }
+
+  .form-input:focus {
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px var(--color-primary-muted);
+  }
+
+  .form-input--error {
+    border-color: #e53935 !important;
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.12) !important;
+  }
+
+  .form-error {
+    font-size: 12px;
+    color: #e53935;
+    min-height: 16px;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .form-hint {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+
+  /* Select wrapper */
+  .form-select-wrap {
+    position: relative;
+  }
+
+  .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .form-select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--color-text-secondary);
+  }
+
+  .form-textarea { resize: vertical; min-height: 110px; }
+
+  /* Actions row */
+  .cp-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cp-submit { justify-content: center; gap: var(--space-2); }
+
+  .cp-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .cp-form-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    justify-content: center;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────── */
+  .cp-sidebar { display: flex; flex-direction: column; gap: var(--space-5); }
+
+  /* Owner card */
+  .cp-owner-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cp-owner-photo-wrap {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-muted);
+  }
+
+  .cp-owner-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .cp-owner-info { display: flex; flex-direction: column; gap: 3px; }
+
+  .cp-owner-info strong {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .cp-owner-info > span {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .cp-owner-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    text-decoration: none;
+    margin-top: 4px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .cp-owner-phone:hover { color: var(--color-primary-light); }
+
+  /* Generic sidebar card */
+  .cp-sidebar-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .cp-sidebar-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-wider);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  /* Hours */
+  .cp-hours { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+
+  .cp-hours li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cp-hours li:last-child { border-bottom: none; padding-bottom: 0; }
+  .cp-hours li span { color: var(--color-text-secondary); }
+  .cp-hours-open { color: var(--color-primary) !important; font-weight: var(--font-weight-bold); }
+  .cp-hours-always { color: #25D366 !important; font-weight: var(--font-weight-bold); }
+
+  /* Delivery */
+  .cp-delivery { display: flex; flex-direction: column; gap: var(--space-2); }
+
+  .cp-delivery-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  .cp-delivery-item svg { color: var(--color-primary); flex-shrink: 0; }
+
+  /* Dark quote card */
+  .cp-sidebar-card--dark {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .cp-sidebar-nepali {
+    font-family: var(--font-nepali);
+    font-size: 19px;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.6;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .cp-sidebar-translate {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .cp-sidebar-card--dark cite {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-accent-light);
+    font-style: normal;
+    letter-spacing: var(--letter-spacing-wide);
+  }
+</style>

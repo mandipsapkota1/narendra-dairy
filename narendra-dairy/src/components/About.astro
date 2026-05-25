@@ -1,0 +1,332 @@
+---
+import { site } from '../content/site';
+---
+
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="container about-container">
+
+    <!-- Left: Image -->
+    <div class="about-visual reveal">
+      <div class="about-image-wrap">
+        <img
+          src="/images/Owner.jpg"
+          alt="Narendra Sapkota — Owner of Narendra Dairy Farm, Gaindakot, Nawalpur"
+          class="about-owner-img"
+          width="480"
+          height="560"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Floating stat card -->
+      <div class="about-stat-card reveal reveal-delay-2">
+        <div class="about-stat-item">
+          <strong>5+</strong>
+          <span>Years of Farming</span>
+        </div>
+        <div class="about-stat-divider" aria-hidden="true"></div>
+        <div class="about-stat-item">
+          <strong>100+</strong>
+          <span>Happy Families</span>
+        </div>
+      </div>
+
+      <!-- Nepali quote -->
+      <div class="about-quote reveal reveal-delay-3">
+        <span class="about-quote-mark" aria-hidden="true">"</span>
+        <p lang="ne">प्रकृतिको उपहार, हाम्रो सेवा।</p>
+        <cite>— Narendra Sapkota</cite>
+      </div>
+    </div>
+
+    <!-- Right: Content -->
+    <div class="about-content">
+      <span class="section-label reveal">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>
+        Our Story
+      </span>
+
+      <h2 class="section-title reveal reveal-delay-1" id="about-title">
+        From the Heart of<br />Nawalpur's Farmlands
+      </h2>
+
+      <div class="about-body reveal reveal-delay-2">
+        <p>
+          Narendra Dairy Farm was founded with a single belief: that every Nepali family deserves
+          access to pure, honest dairy. Nestled in Gaindakot-4, Nawalpur, our farm is home to a
+          healthy, well-cared-for herd of cows and buffaloes whose wellbeing comes before everything else.
+        </p>
+        <p>
+          Every product that leaves our farm — from the morning milk to our slow-cooked ghee —
+          is made without chemicals, without shortcuts, and without compromise. We follow the same
+          traditional methods our ancestors used, because nature already got it right.
+        </p>
+        <p>
+          Our mission is simple: to be the most trusted dairy name in Nawalpur, one honest litre at a time.
+        </p>
+      </div>
+
+      <!-- Values grid -->
+      <div class="about-values reveal reveal-delay-3">
+        {[
+          { icon: "🌿", title: "100% Organic", desc: "No chemicals. No additives. Ever." },
+          { icon: "🐄", title: "Healthy Herd", desc: "Well-fed, free-range, happy animals." },
+          { icon: "🤝", title: "Trusted Since 2019", desc: "Serving families across Nawalpur." },
+          { icon: "🚚", title: "Daily Fresh", desc: "Harvested and delivered the same day." },
+        ].map(v => (
+          <div class="about-value-item">
+            <span class="about-value-icon" aria-hidden="true">{v.icon}</span>
+            <div>
+              <strong>{v.title}</strong>
+              <p>{v.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="about-ctas reveal reveal-delay-4">
+        <a href={site.whatsappDefault} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Order Fresh Today
+        </a>
+        <a href="/contact" class="btn btn-secondary">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--color-background);
+    overflow: hidden;
+  }
+
+  .about-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .about-container {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+  }
+
+  /* ── VISUAL ──────────────────────────────────────────── */
+  .about-visual {
+    position: relative;
+  }
+
+  .about-image-wrap {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    max-height: 560px;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .about-owner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform var(--duration-slower) var(--ease-out);
+  }
+
+  .about-image-wrap:hover .about-owner-img {
+    transform: scale(1.04);
+  }
+
+  .about-image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-border) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    border: 2px dashed var(--color-border-strong);
+  }
+
+  .about-placeholder-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Floating stat card */
+  .about-stat-card {
+    position: absolute;
+    bottom: -20px;
+    right: -16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-6);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .about-stat-card {
+      right: -24px;
+    }
+  }
+
+  .about-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .about-stat-item strong {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .about-stat-item span {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    white-space: nowrap;
+  }
+
+  .about-stat-divider {
+    width: 1px;
+    height: 36px;
+    background-color: var(--color-border);
+  }
+
+  /* Quote */
+  .about-quote {
+    position: absolute;
+    top: var(--space-6);
+    left: -16px;
+    background: var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    max-width: 220px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 1024px) {
+    .about-quote { left: -24px; }
+  }
+
+  .about-quote-mark {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    color: var(--color-accent);
+    line-height: 0.8;
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .about-quote p {
+    font-family: var(--font-nepali);
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    margin-bottom: var(--space-2);
+  }
+
+  .about-quote cite {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-accent);
+    font-style: normal;
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  /* ── CONTENT ─────────────────────────────────────────── */
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .about-body p {
+    font-size: clamp(15px, 1.4vw, 17px);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  /* Values grid */
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .about-value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+
+  .about-value-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .about-value-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .about-value-item strong {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .about-value-item p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* CTAs */
+  .about-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+</style>
